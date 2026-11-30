@@ -26,6 +26,8 @@
 | 2026-11-30 | Created CLAUDE.md, README.md, ground.md, assumptions.md, tasks.md, notes.md, plot.py (T0) | Done by main agent, no sub-agents (small, coupled work) |
 | 2026-11-30 | User decided Q2: standard library only, no agentic or LangChain flow | Recorded in `assumptions.md` |
 | 2026-11-30 | Built Q2 code, tests, output and answer (T2.1–T2.9) | In review: awaiting user walkthrough |
+| 2026-11-30 | Repo pushed by user to GitHub (`origin/main`, commit 9fbb427) | Review found 5 issues |
+| 2026-11-30 | Fixed review items 1, 3, 4, 5; added `.gitignore` with `Assesment_PDF/`; untracked that folder (`git rm --cached`, files kept locally) | Not committed or pushed; PDF still in 9fbb427 on GitHub; repo visibility unchecked |
 
 ## Reviews and tests
 
@@ -38,6 +40,7 @@
 | 2026-11-30 | Q2 tests | Mutations: `>` for `>=`, blank as 0, unguarded `float()` | Pass: all three caught |
 | 2026-11-30 | q2_route.py | Independent python-reviewer agent | PASS, no failing input; kept the policy helper because Q2.3 allows a non-single-threshold policy |
 | 2026-11-30 | q2_answer.md | Word count by script; pasted output compared with a fresh run | Policy 99/100 words (first draft 105, trimmed); output identical |
+| 2026-11-30 | Q2 after review fixes | Tests, mutation check, word count, output match, NaN policy case | Pass: tests and 3 mutants caught; policy 98 words; output identical; NaN policy threshold now raises |
 
 ## AI-use log (feeds Q5)
 

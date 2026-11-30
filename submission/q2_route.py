@@ -9,7 +9,7 @@ import io
 CATEGORIES = ("CLAIM", "REFUND", "POLICY_CHANGE")
 
 # Launch policy: minimum confidence per predicted category. None = always manual.
-LAUNCH_POLICY = {"CLAIM": 0.75, "POLICY_CHANGE": 0.70, "REFUND": None}
+LAUNCH_POLICY = {"CLAIM": 0.75, "REFUND": None, "POLICY_CHANGE": 0.70}
 
 SAMPLE = """email_id,subject,true_category,predicted_category,confidence
 E01,Claim rejected for my mother's surgery,CLAIM,CLAIM,0.97
@@ -54,12 +54,16 @@ def route_by_category(rows, thresholds):
     An email is auto-routed when its confidence is at or above that threshold.
     Blank or invalid confidence, an unknown category, or a None threshold
     sends it to the manual queue. A misroute is only counted when auto-routed.
+    A threshold outside 0 to 1 (or NaN) raises ValueError.
     """
+    for category, threshold in thresholds.items():
+        if threshold is not None and not 0.0 <= threshold <= 1.0:  # also rejects NaN
+            raise ValueError(f"{category} threshold must be between 0 and 1, got {threshold}")
     result = {
         "auto_routed": 0,
         "wrong_team": 0,
         "manual_queue": 0,
-        "by_predicted": {c: {"auto_routed": 0, "correct": 0} for c in CATEGORIES},
+        "by_predicted": {c: {"auto_routed": 0, "correct": 0} for c in thresholds},
     }
     for row in rows:
         predicted = row["predicted_category"]
@@ -80,8 +84,6 @@ def route_by_category(rows, thresholds):
 
 def route(rows, threshold):
     """Route every email with one confidence threshold for all categories."""
-    if not 0.0 <= threshold <= 1.0:  # also rejects NaN
-        raise ValueError(f"threshold must be between 0 and 1, got {threshold}")
     return route_by_category(rows, dict.fromkeys(CATEGORIES, threshold))
 
 
@@ -118,10 +120,14 @@ def run_tests():
     r = route_by_category([email("REFUND", "REFUND", "1.0")], LAUNCH_POLICY)
     assert r["manual_queue"] == 1
 
-    # An invalid threshold is rejected.
+    # A new category added only to the policy is counted, not a crash.
+    r = route_by_category([email("COMPLAINT", "COMPLAINT", "0.9")], {"COMPLAINT": 0.8})
+    assert r["by_predicted"]["COMPLAINT"] == {"auto_routed": 1, "correct": 1}
+
+    # An invalid threshold is rejected, in route and in a policy.
     for t in (float("nan"), -0.1, 1.1):
         try:
-            route([], t)
+            route_by_category([], {"CLAIM": t})
         except ValueError:
             continue
         raise AssertionError(f"threshold {t} was accepted")

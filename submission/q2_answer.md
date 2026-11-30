@@ -39,7 +39,7 @@ launch policy (CLAIM 0.75, POLICY_CHANGE 0.70, REFUND manual): auto_routed=10 wr
 ## 3. Launch policy
 
 <!-- policy:start -->
-Launch with per-category thresholds: CLAIM 0.75, POLICY_CHANGE 0.70, REFUND always manual; blank confidence manual. On the sample this auto-routes 10 of 24 with no misroutes, versus 14 with two misroutes at 0.8. At 4,000 emails daily, that costs about 33 extra agent-hours to avoid about 333 two-day delays: six agent-minutes per delay. REFUND predictions are wrong even at 0.92, so no threshold makes them safe yet. Caveat: thresholds are fitted to 24 emails; zero errors in ten still allows roughly 26% true error. Run in shadow mode first, audit a daily sample, and retune after a few hundred labels.
+Launch with per-category thresholds: CLAIM 0.75, POLICY_CHANGE 0.70, REFUND always manual; blank confidence manual. On the sample this auto-routes 10 of 24 with no misroutes, versus 14 with two misroutes at 0.8. At 4,000 emails daily, that costs about 33 extra agent-hours to avoid about 333 two-day delays: six agent-minutes per delay. REFUND is wrong even at 0.92; the only safe threshold routes one email. Caveat: thresholds are fitted to 24 emails; zero errors in ten still allows roughly 26% true error. Run in shadow mode first, audit a daily sample, and retune after a few hundred labels.
 <!-- policy:end -->
 
 ## 4. Two tests a careless `route` fails

@@ -1,0 +1,6 @@
+# Source papers: internal, keep out of the repository
+Assesment_PDF/
+
+# Python
+__pycache__/
+*.pyc

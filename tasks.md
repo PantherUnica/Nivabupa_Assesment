@@ -34,6 +34,7 @@ Order: T2 → T3 → T4 → T5 → T6 → T7 → T8. T2–T5 have no dependencie
 - [x] T2.8 Describe two failing-case tests, one line each
 - [x] T2.9 Review: python-reviewer PASS; mutation check shows both tests catch careless versions
 - [ ] T2.10 User walkthrough and confirms policy wording; rehearse constraint changes
+- [x] T2.11 Review fixes 1, 3, 4, 5: REFUND wording, threshold check moved into `route_by_category`, counters built from the policy, README encoding
 
 ### T3: Q1 (150 words + working)
 - [ ] T3.1 State token assumptions with units
