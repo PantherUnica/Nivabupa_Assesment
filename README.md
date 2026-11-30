@@ -32,7 +32,9 @@ AI tools and the internet are allowed; help from another person is not. An inter
 | [tasks.md](tasks.md) | Task breakdown and status |
 | [notes.md](notes.md) | Progress log and next steps |
 | `Assesment_PDF/` | Problem statement and operating protocol (read-only; git-ignored, kept out of the repository) |
-| `submission/` | Final PDF and `.py` (not created yet) |
+| `analysis/` | Q1 study material: Excel cost model, Word notes, and `build_q1.py` that generates both |
+| `submission/` | **Final files: `BE22B031_Muskan_Chandani.pdf`, `.docx` (editable) and `.py`**, plus the per-question answer sources (`q1`–`q5_answer.md`, `q4_wireframe.png`). Rebuild with `python analysis/build_submission.py`, then export the .docx to PDF from Word |
+| `submission_Q2/` | Q2 code (`q2_route.py`) and answer (`q2_answer.md`) |
 
 ## Usage
 

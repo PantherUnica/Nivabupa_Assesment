@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q4 wireframe: claim document checker (v1)</title>
+<style>
+  :root { --ink:#333; --mute:#777; --line:#bbb; --box:#f4f4f4; --pin:#d33;
+          --code:#2b6cb0; --llm:#7b3fb3; --human:#c05621; --ok:#2f855a; --warn:#b7791f; --bad:#c53030; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px; width:1400px; font:14px/1.4 "Segoe UI", Arial, sans-serif; color:var(--ink); background:#fff; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .sub { color:var(--mute); margin-bottom:14px; }
+  .frame { border:2px solid var(--ink); border-radius:6px; padding:12px; }
+  .bar { display:flex; justify-content:space-between; border:1px dashed var(--line); background:var(--box); padding:8px 12px; border-radius:4px; }
+  .rel { position:relative; }
+  .pin { position:absolute; top:-11px; left:-11px; width:24px; height:24px; border-radius:50%; background:var(--pin); color:#fff;
+         font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 2px #fff; z-index:2; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; padding:1px 6px; border-radius:3px; border:1.5px solid; margin-left:4px; }
+  .CODE { color:var(--code); border-color:var(--code); } .LLM { color:var(--llm); border-color:var(--llm); } .HUMAN { color:var(--human); border-color:var(--human); }
+  .flow { display:flex; gap:8px; margin:14px 0; }
+  .step { flex:1; border:1.5px solid var(--line); border-radius:4px; padding:8px 8px 6px 20px; font-size:12px; background:#fff; }
+  .light .legend, .light .live, .light .audit, .light .full-only { display:none; }
+  .light-only { display:none; } .light .light-only { display:inline; }
+  .step b { display:block; font-size:12px; }
+  .arrow { align-self:center; color:var(--mute); }
+  .cols { display:grid; grid-template-columns:270px 1fr 360px; gap:16px; margin-top:6px; }
+  .panel { border:1.5px solid var(--line); border-radius:4px; padding:10px; min-height:330px; }
+  .panel h3 { margin:0 0 8px; font-size:13px; text-transform:uppercase; letter-spacing:.5px; color:var(--mute); }
+  .doc { display:flex; justify-content:space-between; border-bottom:1px dashed var(--line); padding:7px 0; }
+  .ok { color:var(--ok); font-weight:600; } .warn { color:var(--warn); font-weight:600; } .bad { color:var(--bad); font-weight:600; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:7px 6px; border-bottom:1px dashed var(--line); vertical-align:top; }
+  th { color:var(--mute); font-weight:600; }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; }
+  .q { font-family:Consolas, monospace; background:#fff8c5; padding:0 3px; }
+  .page { border:1.5px dashed var(--line); height:240px; padding:12px; background:repeating-linear-gradient(#fff 0 18px, #f2f2f2 18px 19px); }
+  .hl { background:#fff8c5; outline:2px solid #e0c200; padding:0 3px; }
+  .actions { display:flex; gap:10px; margin-top:14px; align-items:center; }
+  .btn { border:1.5px solid var(--ink); border-radius:4px; padding:7px 14px; font-weight:600; background:#fff; }
+  .btn.ghost { border-style:dashed; color:var(--mute); }
+  .legend { display:grid; grid-template-columns:1fr 1fr; gap:6px 22px; margin-top:18px; font-size:12.5px; }
+  .legend div { display:flex; gap:8px; }
+  .legend .n { flex:0 0 22px; height:22px; border-radius:50%; background:var(--pin); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:12px; }
+  .live { margin-top:14px; border:2px dashed var(--ink); border-radius:6px; padding:10px 14px; font-size:12.5px; }
+  .live b { font-size:13px; }
+  .live ul { margin:6px 0 0; padding-left:18px; columns:2; column-gap:28px; }
+</style>
+</head>
+<body>
+<script>if (location.search.includes("light")) document.body.classList.add("light");</script>
+<h1>Claim document checker, version 1: operations review screen (wireframe)</h1>
+<div class="sub"><span class="full-only">Made-up claim. Red numbers mark each part; the key below says what does it (<span class="tag CODE">CODE</span><span class="tag LLM">LLM</span><span class="tag HUMAN">HUMAN</span>) and what it needs.</span><span class="light-only">Made-up claim. Red numbers match the steps in the answer.</span></div>
+
+<div class="frame">
+  <div class="bar"><span><b>Claim RC-0412</b> · Reimbursement · Policy FP-77311 (family floater)</span><span>Patient on policy: <b>Asha Verma</b> · Cover 01-Apr-2026 to 31-Mar-2027</span><span>Mode: <b>SHADOW</b> (executive decides)</span><span class="rel audit" style="padding-left:16px"><span class="pin" style="top:-6px;left:-12px">8</span>Weekly blind audit sample: <b>no</b></span></div>
+
+  <div class="flow">
+    <div class="step rel"><span class="pin">1</span><b>Upload + file checks</b><span class="tag CODE">CODE</span></div><span class="arrow">→</span>
+    <div class="step rel"><span class="pin">2</span><b>Image quality gate</b><span class="tag CODE">CODE</span></div><span class="arrow">→</span>
+    <div class="step rel"><span class="pin">3</span><b>OCR (text from image)</b><span class="tag CODE">CODE</span></div><span class="arrow">→</span>
+    <div class="step rel"><span class="pin">4</span><b>Classify pages + extract with quotes</b><span class="tag LLM">LLM</span></div><span class="arrow">→</span>
+    <div class="step rel"><span class="pin">5</span><b>Verify quotes + rule checks</b><span class="tag CODE">CODE</span></div><span class="arrow">→</span>
+    <div class="step rel"><span class="pin">7</span><b>Executive decides</b><span class="tag HUMAN">HUMAN</span></div>
+  </div>
+
+  <div class="cols">
+    <div class="panel rel"><span class="pin">2</span>
+      <h3>Required documents</h3>
+      <div class="doc"><span>Hospital bill (3 pages)</span><span class="ok">✓ found</span></div>
+      <div class="doc"><span>Discharge summary</span><span class="ok">✓ found</span></div>
+      <div class="doc"><span>Prescriptions (2)</span><span class="ok">✓ found</span></div>
+      <div class="doc"><span>ID proof</span><span class="warn">⚠ blurry</span></div>
+      <div class="doc" style="color:var(--mute);font-size:12px;border:0">Re-upload request sent to customer automatically (quality only)</div>
+      <div class="doc"><span>Cancelled cheque</span><span class="bad">✗ missing</span></div>
+    </div>
+
+    <div class="panel rel"><span class="pin">5</span>
+      <h3>Checks</h3>
+      <table>
+        <tr><th>Check</th><th>Result</th><th>Evidence (quote, page)</th></tr>
+        <tr><td>All required documents present</td><td class="bad"><span class="dot" style="background:var(--bad)"></span>Red</td><td>Cancelled cheque not found in 9 pages</td></tr>
+        <tr><td>Every document readable</td><td class="warn"><span class="dot" style="background:var(--warn)"></span>Amber</td><td>ID proof: blur score below threshold</td></tr>
+        <tr class="rel"><td>Patient name matches a policy member</td><td class="ok"><span class="dot" style="background:var(--ok)"></span>Green</td><td><span class="q">"Patient Name: ASHA VERMA"</span> discharge summary p.1 · quote found in OCR text ✓</td></tr>
+        <tr><td>Admission and discharge inside cover period</td><td class="ok"><span class="dot" style="background:var(--ok)"></span>Green</td><td><span class="q">"DOA: 12/08/2026  DOD: 15/08/2026"</span> p.1</td></tr>
+        <tr><td>Same patient name on every document</td><td class="ok"><span class="dot" style="background:var(--ok)"></span>Green</td><td><span class="q">"ASHA VERMA"</span> on bill p.1 and both prescriptions</td></tr>
+      </table>
+    </div>
+
+    <div class="panel rel"><span class="pin">6</span>
+      <h3>Evidence viewer</h3>
+      <div class="page">
+        <b>CITY CARE HOSPITAL · DISCHARGE SUMMARY</b><br><br>
+        <span class="hl">Patient Name: ASHA VERMA</span><br>
+        Age/Sex: 41 / F &nbsp; UHID: 558201<br>
+        <span class="hl">DOA: 12/08/2026 &nbsp; DOD: 15/08/2026</span><br>
+        Diagnosis: ………………………<br>
+        Treating doctor: ………………
+      </div>
+      <div style="font-size:12px;color:var(--mute);margin-top:6px">Click any check to jump to its page and highlighted quote</div>
+    </div>
+  </div>
+
+  <div class="actions rel"><span class="pin">7</span>
+    <span class="btn">Documents complete: send to claims</span>
+    <span class="btn">Ask customer for documents</span>
+    <span class="btn ghost">Override a check (reason required)</span>
+    <span style="color:var(--mute);font-size:12px;margin-left:8px">The system never rejects a claim or contacts the customer about missing documents itself. Every decision is logged as a label.</span>
+  </div>
+</div>
+
+<div class="legend">
+  <div><span class="n">1</span><span><b>Upload + file checks</b> <span class="tag CODE">CODE</span>: stored encrypted on Indian servers; type, size, page count, duplicates.</span></div>
+  <div><span class="n">5</span><span><b>Verify + rules</b> <span class="tag CODE">CODE</span>: quote must exist in OCR text; required-document list; names across documents and vs policy members (spelling variants); dates inside cover.</span></div>
+  <div><span class="n">2</span><span><b>Quality gate</b> <span class="tag CODE">CODE</span>: blur and brightness limits set on 100 past uploads; bad photo → instant re-upload request.</span></div>
+  <div><span class="n">6</span><span><b>Evidence</b> <span class="tag CODE">CODE</span>: every result shows its page and highlighted quote, so executives can verify in seconds.</span></div>
+  <div><span class="n">3</span><span><b>OCR</b> <span class="tag CODE">CODE</span>: self-hosted text-recognition model; keeps page and position of every word.</span></div>
+  <div><span class="n">7</span><span><b>Decision</b> <span class="tag HUMAN">HUMAN</span>: executive decides every claim in v1; system never rejects.</span></div>
+  <div><span class="n">4</span><span><b>Classify + extract</b> <span class="tag LLM">LLM</span>: open-weight model on an Indian GPU (Q1); returns fields with exact quotes, or "not found".</span></div>
+  <div><span class="n">8</span><span><b>Weekly audit</b> <span class="tag HUMAN">HUMAN</span>: blind re-check of 100 all-green claims = false all-clear rate (target &lt; 2%).</span></div>
+</div>
+
+<div class="live"><b>To make it live</b>
+  <ul>
+    <li>Read access to policy member names and cover dates (policy system)</li>
+    <li>GPU reserved in an Indian region; nothing leaves India</li>
+    <li>Executives label 100 past claims as the first test set</li>
+    <li>Two-week shadow run before anyone relies on it</li>
+    <li>Encryption, access logs, retention period agreed with compliance</li>
+    <li>Fallback: if OCR or the model fails, the claim goes to manual review</li>
+  </ul>
+</div>
+</body>
+</html>
