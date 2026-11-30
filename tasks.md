@@ -16,7 +16,7 @@ States: `todo`, `in progress`, `in review`, `verified`, `blocked`. Owner "Main" 
 | T5 | Q4 design | `submission/q4_answer.md` (230/250 words); light wireframe PNG; `analysis/q4_notes.md` | T0 | Main + User | in review (awaiting user walkthrough) | Design review + outside review applied; words counted; both wireframes checked |
 | T6 | Q5 AI use | `submission/q5_answer.md` (58/60) | T2–T5 | User + Main | in review (user to confirm wording) | True story confirmed by user: Claude Code + Claude Sonnet 5.5 critic; Q1 disagreement |
 | T7 | Assemble submission | `submission/BE22B031_Muskan_Chandani.{docx,pdf,py}` via `analysis/build_submission.py` | T1–T6 | Main | done, awaiting user check | PDF 8 pages read; .py fresh run passes; Q2 output matches |
-| T8 | Final review | Checked submission, summary | T7 | Main + User | todo | not reviewed |
+| T8 | Final review | Checked submission, summary | T7 | Main + User | in progress | T8.1 pass on edited 4-page PDF (counts, Q2 output, math, metadata); 2 optional fixes applied and re-checked |
 
 Order: T2 → T3 → T4 → T5 → T6 → T7 → T8. T2–T5 have no dependencies on each other and may run in parallel. T1 blocks only file naming (T7) and the Q3 choice.
 

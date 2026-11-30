@@ -2,6 +2,7 @@
 
 ## Current status (2026-11-30)
 
+- **WARNING:** `submission/BE22B031_Muskan_Chandani.docx` is hand-edited; do NOT run `analysis/build_submission.py`, it would overwrite it. User confirmed the Q5 text (manual calculation, Sonnet 5.5 as reviewer).
 - **Phase:** Q2 and Q1 built and checked; both await user walkthrough (T2.10, T3.8).
 - **Q1 (final):** `submission/q1_answer.md` (141/150 words); study material in `analysis/`. Recommend **A**: ₹1,62,000 vs B ₹1,80,000 (2 GPUs × 12 h; one GPU alone is 94% at peak with no spare). Flip assumption: tokens per word (2× → A ₹2,52,000, B wins).
 - **Q2 location:** user moved Q2 to `submission_Q2/`; tests still pass there, policy 100/100 words.
@@ -73,6 +74,10 @@
 | 2026-11-30 | Q1 recheck on user request | Stress test with `model()`; docx text read | FAIL on two claims: "tokens do not decide it" and "B above 16,667 calls" are wrong (+10% transcript or 32,500 calls: A wins); peak factor above 2.13 also flips; 133-word fix proposed, awaiting user |
 | 2026-11-30 | Q1 fix applied (user approved) | New answer; working notes and docx sections 1, 3, 6, 9, 10, 12 corrected via `build_q1.py`; new asserts (peak 2.2 → A, 2.13 → 1 GPU, +10% tokens and 32,500 calls → A, +25% → B); rebuild | Pass: build exit 0, asserts pass, answer 133/150, no "in-house" or "do not decide" left in docx; Excel not recalculated in Excel this time |
 | 2026-11-30 | submission_Q2 (moved by user) | Fresh run, answer check | Pass: tests, output identical, policy 100/100; only change vs commit is a removed BOM |
+
+| 2026-11-30 | Submission edits (user approved, 13:2x) | In-place edit of the user's .docx: new Q5, Q1 Word equations, Q4 caption, Q2 intro line, appendix and page breaks removed; PDF re-exported | Pass: 4 pages, 9 equations, pages viewed; Q5 50/60, Q4 248/250. Backups in analysis/backup_before_edit/ |
+| 2026-11-30 | Final check of edited docx/PDF (user asked) | 4 pages rendered and read; word counts from PDF text; Q2 output vs fresh .py run; Q1 equations recomputed; metadata, tracked changes, comments; paper wording for weeks | Pass: 141, 100, 119, 118, 230 + 18 caption = 248, 50; output identical; no tracked changes or comments; PDF author blank (docx lastModifiedBy "Aditya Raj"). Optional: paper prices and 2,000 tokens/s missing from Q1 table; wireframe downsampled to 1338 px by Word. No files changed |
+| 2026-11-30 | Both optional fixes applied (user asked) | docx edited in place by python-docx (backup in analysis/backup_before_edit/): 4 paper-given rows in Q1 table, original 2100 px wireframe, `doNotAutoCompressPictures`; Word export; Word still downsamples on PDF export, so the PDF image was swapped for the original with PyMuPDF (same position; Word-only export kept as backup); q1_answer.md table synced | Pass: 4 pages, page 1 fits, image 2100×1050, word counts unchanged (141, 100, 119, 118, 248, 50). Re-exporting from Word brings back the 1338 px image |
 
 ## AI-use log (feeds Q5)
 

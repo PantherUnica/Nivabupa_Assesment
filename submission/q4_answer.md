@@ -21,3 +21,5 @@ Rollout: in week 3, executives label 100 past claims as a test set; launch in sh
 <!-- answer:end -->
 
 ![Review screen wireframe; numbers match the steps above](q4_wireframe.png)
+
+*Wireframe essence: the LLM reads and quotes, code checks, and a human decides, with evidence beside every result.*

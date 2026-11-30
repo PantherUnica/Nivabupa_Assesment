@@ -13,6 +13,10 @@
 |---|---|---|
 | Calls | 30,000 | calls/day (paper) |
 | Call length | 5 | min/call (paper) |
+| API input price | ₹100 | per million input tokens (paper) |
+| API output price | ₹400 | per million output tokens (paper) |
+| GPU rent | ₹250 | per GPU-hour (paper) |
+| GPU throughput | 2,000 | tokens/s per GPU, input + output (paper) |
 | Speech rate | 150 | words/min |
 | Tokenisation | 4/3 | tokens/word (English) |
 | Prompt | 200 | tokens/call |
